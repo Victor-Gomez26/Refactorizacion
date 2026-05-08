@@ -1,0 +1,12 @@
+package utils;
+
+public interface Números_mágicos {
+    int LIMITE_MESES_ANTIGUEDAD = 12;
+    double PORCENTAJE_DESCUENTO_ANTIGUEDAD = 0.15;
+    int LIMITE_DIAS_ROTACION = 60;
+    double PORCENTAJE_PENALIZACION_ROTACION = 0.10;
+    int LIMITE_STOCK_ALTO = 100;
+    double PORCENTAJE_BONIFICACION_STOCK = 0.05;
+    double PORCENTAJE_AJUSTE_PREMIUM = 0.20;
+    double PORCENTAJE_AJUSTE_BASICA = -0.05;
+}

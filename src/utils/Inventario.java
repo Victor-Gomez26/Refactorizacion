@@ -1,6 +1,8 @@
 package utils;
-public class Inventario {
+public class Inventario implements Números_mágicos {
     public double calcularTotalInventario(int numeroProductos, double precioUnitario, int mesesCatalogo, int diasDesdeUltimaVenta, int stockActual, String tipoCategoria) {
+        double penalizacionRotacion = 0;
+        double bonificacionStock = 0;
         // Cálculo del valor base del inventario
         double valorBase = numeroProductos * precioUnitario;
         // Descuento por antigüedad (si lleva más de 12 meses   // en catálogo)
@@ -15,7 +17,7 @@ public class Inventario {
         return valorBase - descuentoAntiguedad - penalizacionRotacion + bonificacionStock + ajusteCategoria;
     }
 
-    private static double calcularAjusteCategoria(String tipoCategoria, double valorBase) {
+    static double calcularAjusteCategoria(String tipoCategoria, double valorBase) {
         double ajusteCategoria = 0;
         if (tipoCategoria.equals("premium")) {
             ajusteCategoria = valorBase * 0.20;
@@ -27,13 +29,13 @@ public class Inventario {
 
     private static void calcularBonificacionStock(int stockActual, double valorBase) {
         if (stockActual > 100) {
-            bonificacionStock = valorBase * 0.05;
+            double bonificacionStock = valorBase * 0.05;
         }
     }
 
     private static void calcularPenalizacionRotacion(int diasDesdeUltimaVenta, double valorBase) {
         if (diasDesdeUltimaVenta > 60) {
-            penalizacionRotacion = valorBase * 0.10;
+            double penalizacionRotacion = valorBase * 0.10;
         }
     }
 
