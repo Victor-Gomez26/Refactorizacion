@@ -1,5 +1,5 @@
 package utils;
-public class Inventario implements Números_mágicos {
+public class InventarioAlmacen implements Números_mágicos {
     public double calcularTotalInventario(int numeroProductos, double precioUnitario, int mesesCatalogo, int diasDesdeUltimaVenta, int stockActual, String tipoCategoria) {
         double penalizacionRotacion = 0;
         double bonificacionStock = 0;
